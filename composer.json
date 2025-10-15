@@ -1,0 +1,9 @@
+{
+    "name": "plugins/custom-newsletter-signup",
+    "description": "A custom WordPress plugin for newsletter signup",
+    "autoload": {
+        "psr-4": {
+            "WP\\": "lib/"
+        }
+    }
+}

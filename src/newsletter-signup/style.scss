@@ -1,0 +1,35 @@
+.wp-block-create-block-newsletter-signup {
+    padding: 2em 0;
+    background-color: #EEE;
+    * {
+        box-sizing: border-box;
+    }
+    h2 {
+        margin: 0 0 1em;
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+    }
+    .inner {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #333;
+        border-radius: 3px;
+    }
+    button {
+        width: 100%;
+        padding: 13px 15px;
+        margin: 1em 0 0;
+        color: #FFF;
+        border: 0;
+        border-radius: 3px;
+        background-color: #222;
+        cursor: pointer;
+        &:hover {
+            background-color: #111;
+        }
+    }
+}
