@@ -4,6 +4,7 @@ namespace WP\Api;
 
 use WP_REST_Request;
 use WP_REST_Response;
+use Rakit\Validation\Validator;
 
 class NewsletterApi
 {
@@ -17,15 +18,29 @@ class NewsletterApi
         $data = json_decode($request->get_body());
 
         // sanitize and clean data
-        $email = sanitize_email($data->email);
+        $model = [
+            "firstname" => sanitize_text_field($data->firstname ?? ""),
+            "surname" => sanitize_text_field($data->surname ?? ""),
+            "email" => sanitize_email($data->email ?? ""),
+        ];
 
-        // check to see if email is legit
-        if (!is_email($email)) {
+        $validator = new Validator();
+
+        $validation = $validator->make($model, [
+            "firstname" => "required",
+            "surname" => "required",
+            "email" => "required|email",
+        ]);
+
+        $validation->validate();
+
+        if ($validation->fails()) {
             return new WP_REST_Response(
                 [
                     "error" => true,
                     "code" => "bad_request",
-                    "message" => "Email is invalid",
+                    "message" => "Validation errors",
+                    "errors" => $validation->errors()->firstOfAll(),
                 ],
                 400
             );
@@ -33,9 +48,14 @@ class NewsletterApi
 
         // send confirmation email
         $subject = "Newsletter Signup Confirmation";
-        $message = "Thank you for signing up!";
+        $message = "
+            Hi {$model["firstname"]},
 
-        if (wp_mail($email, $subject, $message)) {
+            Thank you for signing up!
+        ";
+
+        $headers = ["Content-Type: text/html; charset=UTF-8"];
+        if (wp_mail($model["email"], $subject, nl2br($message), $headers)) {
             return new WP_REST_Response(
                 [
                     "error" => false,

@@ -22,6 +22,11 @@ This plugin allows editors to a newsletter signup form utilising Gutenberg block
 Go to `/wp-content/plugins/newsletter-signup-form` and open terminal/cmd to run either commands:
 
 ```bash
+# install composer
+composer install
+```
+
+```bash
 # to format scripts
 npm run format
 ```

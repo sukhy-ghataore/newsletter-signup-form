@@ -3,26 +3,40 @@
     background-color: #EEE;
     * {
         box-sizing: border-box;
+        font-family: 'Arial', sans-serif;
     }
     h2 {
         margin: 0 0 1em;
-        font-family: 'Arial', sans-serif;
         text-align: center;
     }
     .inner {
         max-width: 600px;
         margin: 0 auto;
     }
-    input {
+    label {
+        display: block;
+        margin: 0 0 15px;
+        .label {
+            display: inherit;
+            margin: 0 0 10px;
+        }
+        .error {
+            margin: 5px 0 0;
+            display: inherit;
+            color: red;
+            font-size: 12px;
+        }
+    }
+    .newsletter-signup-input {
         width: 100%;
         padding: 13px 15px;
         border: 1px solid #333;
         border-radius: 3px;
     }
-    button {
+    .newsletter-signup-button {
         width: 100%;
-        padding: 13px 15px;
-        margin: 1em 0 0;
+        padding: 15px;
+        margin: 0.5em 0 0;
         color: #FFF;
         border: 0;
         border-radius: 3px;

@@ -5,5 +5,8 @@
         "psr-4": {
             "WP\\": "lib/"
         }
+    },
+    "require": {
+        "rakit/validation": "^1.4"
     }
 }

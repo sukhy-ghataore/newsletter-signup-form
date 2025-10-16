@@ -11,7 +11,12 @@
   "supports": {
     "html": false
   },
-  "attributes": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Subscribe Now"
+    }
+  },
   "textdomain": "newsletter-signup",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
@@ -20,5 +25,5 @@
     "file:./view.js",
     "wp-api"
   ],
-  "render": "file:./../../templates/form.php"
+  "render": "file:./form.php"
 }
