@@ -4,12 +4,16 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit93623e50d6d62fc751c34f72a3c3ea84
+class ComposerStaticInit1c6ac20046370d326c9d5fb85bf7a06b
 {
     public static $prefixLengthsPsr4 = array (
         'W' => 
         array (
             'WP\\' => 3,
+        ),
+        'R' => 
+        array (
+            'Rakit\\Validation\\' => 17,
         ),
     );
 
@@ -17,6 +21,10 @@ class ComposerStaticInit93623e50d6d62fc751c34f72a3c3ea84
         'WP\\' => 
         array (
             0 => __DIR__ . '/../..' . '/lib',
+        ),
+        'Rakit\\Validation\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/rakit/validation/src',
         ),
     );
 
@@ -27,9 +35,9 @@ class ComposerStaticInit93623e50d6d62fc751c34f72a3c3ea84
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit93623e50d6d62fc751c34f72a3c3ea84::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit93623e50d6d62fc751c34f72a3c3ea84::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit93623e50d6d62fc751c34f72a3c3ea84::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit1c6ac20046370d326c9d5fb85bf7a06b::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit1c6ac20046370d326c9d5fb85bf7a06b::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit1c6ac20046370d326c9d5fb85bf7a06b::$classMap;
 
         }, null, ClassLoader::class);
     }

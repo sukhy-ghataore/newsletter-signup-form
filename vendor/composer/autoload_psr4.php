@@ -7,4 +7,5 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'WP\\' => array($baseDir . '/lib'),
+    'Rakit\\Validation\\' => array($vendorDir . '/rakit/validation/src'),
 );
